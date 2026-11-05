@@ -2,6 +2,24 @@
 
 A terminal dashboard for any log stream: JSONL files on disk, [pi](https://github.com/badlogic/pi-mono) agent sessions, or an [Axiom](https://axiom.co) dataset.
 
+<!-- stats:start -->
+## Stats
+
+[![Last commit](https://img.shields.io/github/last-commit/brgmry/tailboard)](https://github.com/brgmry/tailboard) [![Top language](https://img.shields.io/github/languages/top/brgmry/tailboard)](https://github.com/brgmry/tailboard) [![Repo size](https://img.shields.io/github/repo-size/brgmry/tailboard)](https://github.com/brgmry/tailboard)
+
+| Stat | Value |
+|---|---|
+| Lines of code | 13,186 |
+| Top languages | Go (12,949), JSONL (200), Makefile (37) |
+| Source files | 51 |
+| Test files | 0 |
+| Commits | 128 |
+| First commit | 2026-04-22 |
+| Last commit | 2026-10-13 |
+
+Updated 2026-11-05 by `readme_stats.py`
+<!-- stats:end -->
+
 One screen shows the live stream, counts by level, throughput, the error trend, the noisiest messages and, for agent sessions, a per-agent table of spend, context size and failures. Everything runs locally. Nothing leaves the machine unless you configure an Axiom source.
 
 ```
