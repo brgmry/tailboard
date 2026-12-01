@@ -75,7 +75,7 @@ Requires Go 1.26.0 or later.
 go install github.com/brgmry/tailboard@latest
 ```
 
-The `go install` path resolves once the repository rename to `tailboard` lands. Until then, or to build from a checkout:
+Or build from a checkout:
 
 ```bash
 git clone https://github.com/brgmry/tailboard.git
