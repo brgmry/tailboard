@@ -304,12 +304,17 @@ func TestCheckRoundsMoney(t *testing.T) {
 func TestRunCheckSample(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("AXIOM_DATASET", "")
-	const path = "internal/source/testdata/generic/sample.jsonl"
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile("internal/source/testdata/generic/sample.jsonl")
 	if err != nil {
 		t.Fatal(err)
 	}
 	lines := bytes.Count(data, []byte("\n"))
+	// Read a fresh copy: the tailer skips files whose mtime is older than
+	// the backfill window, and the checked-in sample ages past it.
+	path := filepath.Join(t.TempDir(), "sample.jsonl")
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
 
 	cfg, err := source.LoadConfig("")
 	if err != nil {
