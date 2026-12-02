@@ -267,16 +267,15 @@ func (t *tailer) consider(path string, fi os.FileInfo, cutoff time.Time) {
 	t.mu.Lock()
 	if f, ok := t.byPath[path]; ok {
 		if f.gone {
+			// The path vanished and is back: always a new file, even when the
+			// filesystem reuses the inode (Linux does), which would otherwise
+			// read as a truncation and drop the old file's events.
 			f.gone = false
-			dev, ino, idOK := fileID(fi)
-			if idOK && f.idOK && (dev != f.dev || ino != f.ino) {
-				// A different file at the same path: start over.
-				f.gen++
-				f.offset = 0
-				f.skipping = false
-				f.dev, f.ino = dev, ino
-				reset = f.idx
-			}
+			f.gen++
+			f.offset = 0
+			f.skipping = false
+			f.dev, f.ino, f.idOK = fileID(fi)
+			reset = f.idx
 		}
 	} else {
 		f := &tailFile{path: path, idx: int32(len(t.files))}
